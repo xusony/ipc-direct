@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPC-Direct — Private NVR Client</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1d1d1f;
+    --muted: #6e6e73;
+    --accent: #0071e3;
+    --border: #d2d2d7;
+    --card: #f5f5f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1d1d1f;
+      --fg: #f5f5f7;
+      --muted: #98989d;
+      --accent: #2997ff;
+      --border: #38383a;
+      --card: #2c2c2e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.5px;
+  }
+  .tagline {
+    color: var(--muted);
+    font-size: 19px;
+    margin: 0;
+  }
+  h2 {
+    font-size: 26px;
+    font-weight: 600;
+    margin: 48px 0 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 32px 0 8px;
+  }
+  p, li {
+    color: var(--fg);
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--card);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font: 14px/1.4 ui-monospace, SFMono-Regular, monospace;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { font-weight: 600; }
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .nav {
+    text-align: center;
+    margin: 24px 0;
+  }
+  .nav a {
+    display: inline-block;
+    margin: 0 12px;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>IPC-Direct</h1>
+  <p class="tagline">Direct NVR client. No cloud relay.</p>
+  <nav class="nav">
+    <a href="#about">About</a>
+    <a href="#support">Support</a>
+    <a href="#privacy">Privacy Policy</a>
+  </nav>
+</header>
+
+<section id="about">
+<h2>About IPC-Direct</h2>
+<p>
+  IPC-Direct is an iOS client for connecting directly to private
+  Hikvision NVR / IP camera devices over a local network, VPN, or
+  dedicated line. It is designed for users who do <strong>not</strong>
+  want their video streams routed through any third-party cloud service
+  (such as Hik-Connect or Ezviz).
+</p>
+
+<h3>Why this app exists</h3>
+<p>
+  Hikvision's official mobile apps increasingly require devices to be
+  registered with their cloud platform. For users with their own private
+  networking (corporate VPN, dedicated line, isolated intranet), this is
+  a privacy and compliance problem. IPC-Direct connects to the NVR
+  directly using Hikvision's HCNetSDK — your video never leaves your
+  network.
+</p>
+
+<h3>Key features</h3>
+<ul>
+  <li>Multi-split live preview (1 / 3 / 4 / 6 / 9 / 12 / 16 channels)</li>
+  <li>Combo preview across multiple NVRs in one screen</li>
+  <li>Recording playback with timeline scrubbing and variable speed</li>
+  <li>Snapshot capture to Photos</li>
+  <li>Auto-reconnect after backgrounding</li>
+  <li>Full landscape support with system orientation lock respected</li>
+</ul>
+
+<h3>Prerequisites</h3>
+<p>
+  You need your own Hikvision NVR or IP camera, and a way for your
+  iPhone to reach it on the network (LAN, VPN, or port mapping).
+  This app does <strong>not</strong> include or sell any hardware.
+</p>
+</section>
+
+<section id="support">
+<h2>Support</h2>
+<p>
+  This app is maintained by an individual developer. For bug reports,
+  feature requests, or questions:
+</p>
+<div class="card">
+  <p>
+    📧 Email: <a href="mailto:xusony@gmail.com">xusony@gmail.com</a><br>
+    🐛 Issues: <a href="https://github.com/xusony/ipc-direct/issues">github.com/xusony/ipc-direct/issues</a>
+  </p>
+</div>
+<p class="muted">
+  Best effort response within 1–3 business days. Please include your
+  iOS version, NVR model, and a description of what you observed.
+</p>
+</section>
+
+<section id="privacy">
+<h2>Privacy Policy</h2>
+<p class="muted">Effective date: 2026-06-07 · Last updated: 2026-06-07</p>
+
+<h3>Overview</h3>
+<p>
+  IPC-Direct is a tool for connecting to your own privately owned
+  Hikvision NVR / IP camera devices. It is developed by an independent
+  developer and <strong>does not depend on any cloud service</strong>.
+  All data flows stay within your own local network.
+</p>
+
+<h3>Information we do NOT collect</h3>
+<p>
+  IPC-Direct does <strong>not</strong> collect, store, or upload any of
+  the following:
+</p>
+<ul>
+  <li>Your video streams or recordings</li>
+  <li>Your device IP addresses, serial numbers, or MAC addresses</li>
+  <li>Your credentials (stored only in iOS Keychain, locally on device)</li>
+  <li>Your location, advertising identifiers (IDFA / IDFV), or device fingerprints</li>
+  <li>Any analytics, tracking, or telemetry data</li>
+</ul>
+
+<h3>Permissions the app uses</h3>
+<table>
+  <thead>
+    <tr><th>Permission</th><th>Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Local Network</td>
+      <td>Required to discover and connect to your NVR / IP camera devices on the local network.</td>
+    </tr>
+    <tr>
+      <td>Photo Library (Add)</td>
+      <td>Used to save snapshots from live preview or playback to your photo library.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Data flow</h3>
+<p>
+  All video streams and control commands flow directly between your iPhone
+  and your NVR over Hikvision's private protocol:
+</p>
+<div class="card">
+  <code>Your iPhone &nbsp;←—&nbsp; Direct line / VPN / LAN &nbsp;—→&nbsp; Your NVR</code>
+</div>
+<p>
+  <strong>No third-party servers are involved</strong>, including but not
+  limited to:
+</p>
+<ul>
+  <li>Hik-Connect / Ezviz cloud (Hikvision's official cloud)</li>
+  <li>The app developer's servers (none exist)</li>
+  <li>Any CDN, analytics, or relay services</li>
+</ul>
+
+<h3>Third-party SDKs</h3>
+<p>
+  IPC-Direct integrates the following third-party component:
+</p>
+<ul>
+  <li>
+    <strong>Hikvision HCNetSDK v6.1.11.5</strong> — used for device login,
+    video stream retrieval, and recording queries. The SDK communicates
+    only with the NVR device you configure. It does not report any
+    information to Hikvision's servers in normal operation.
+  </li>
+</ul>
+
+<h3>Your control over your data</h3>
+<ul>
+  <li>Deleting the app removes all locally stored device information, credentials (Keychain), and caches.</li>
+  <li>There is no "export" feature because there is no remote backup of your data.</li>
+</ul>
+
+<h3>Children's privacy</h3>
+<p>
+  IPC-Direct is not directed at children under 13. We do not knowingly
+  collect any information from anyone.
+</p>
+
+<h3>Contact</h3>
+<p>
+  For questions about this privacy policy, contact
+  <a href="mailto:xusony@gmail.com">xusony@gmail.com</a>.
+</p>
+
+<h3>Changes to this policy</h3>
+<p>
+  This privacy policy may be updated with future versions of the app.
+  All changes will be published on this page.
+</p>
+</section>
+
+</div>
+
+<footer>
+  <p>© 2026 IPC-Direct · <a href="mailto:xusony@gmail.com">xusony@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
