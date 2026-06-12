@@ -115,6 +115,14 @@
     margin: 0 12px;
     font-size: 15px;
   }
+  .notice {
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 16px 0;
+    font-size: 15px;
+  }
 </style>
 </head>
 <body>
@@ -134,20 +142,25 @@
 <h2>About IPC-Direct</h2>
 <p>
   IPC-Direct is an iOS client for connecting directly to private
-  Hikvision NVR / IP camera devices over a local network, VPN, or
-  dedicated line. It is designed for users who do <strong>not</strong>
-  want their video streams routed through any third-party cloud service
-  (such as Hik-Connect or Ezviz).
+  NVR / IP camera devices over a local network, VPN, or dedicated
+  line. It is designed for users who do <strong>not</strong> want
+  their video streams routed through any third-party cloud service.
 </p>
+
+<div class="notice">
+  This app is developed by an independent developer and is
+  <strong>not affiliated with, endorsed by, or sponsored by any
+  device manufacturer</strong>. All trademarks belong to their
+  respective owners.
+</div>
 
 <h3>Why this app exists</h3>
 <p>
-  Hikvision's official mobile apps increasingly require devices to be
-  registered with their cloud platform. For users with their own private
-  networking (corporate VPN, dedicated line, isolated intranet), this is
-  a privacy and compliance problem. IPC-Direct connects to the NVR
-  directly using Hikvision's HCNetSDK — your video never leaves your
-  network.
+  For users with their own private networking (corporate VPN,
+  dedicated line, isolated intranet), routing video through a
+  vendor cloud is a privacy and compliance concern. IPC-Direct
+  connects to compatible NVR devices directly over a proprietary
+  network protocol — your video never leaves your network.
 </p>
 
 <h3>Key features</h3>
@@ -162,7 +175,7 @@
 
 <h3>Prerequisites</h3>
 <p>
-  You need your own Hikvision NVR or IP camera, and a way for your
+  You need your own compatible NVR or IP camera, and a way for your
   iPhone to reach it on the network (LAN, VPN, or port mapping).
   This app does <strong>not</strong> include or sell any hardware.
 </p>
@@ -188,12 +201,12 @@
 
 <section id="privacy">
 <h2>Privacy Policy</h2>
-<p class="muted">Effective date: 2026-06-07 · Last updated: 2026-06-07</p>
+<p class="muted">Effective date: 2026-06-12 · Last updated: 2026-06-12</p>
 
 <h3>Overview</h3>
 <p>
   IPC-Direct is a tool for connecting to your own privately owned
-  Hikvision NVR / IP camera devices. It is developed by an independent
+  NVR / IP camera devices. It is developed by an independent
   developer and <strong>does not depend on any cloud service</strong>.
   All data flows stay within your own local network.
 </p>
@@ -231,7 +244,7 @@
 <h3>Data flow</h3>
 <p>
   All video streams and control commands flow directly between your iPhone
-  and your NVR over Hikvision's private protocol:
+  and your NVR over a proprietary network protocol:
 </p>
 <div class="card">
   <code>Your iPhone &nbsp;←—&nbsp; Direct line / VPN / LAN &nbsp;—→&nbsp; Your NVR</code>
@@ -241,23 +254,18 @@
   limited to:
 </p>
 <ul>
-  <li>Hik-Connect / Ezviz cloud (Hikvision's official cloud)</li>
+  <li>Any vendor cloud service</li>
   <li>The app developer's servers (none exist)</li>
   <li>Any CDN, analytics, or relay services</li>
 </ul>
 
-<h3>Third-party SDKs</h3>
+<h3>Third-party components</h3>
 <p>
-  IPC-Direct integrates the following third-party component:
+  The app uses a vendor-provided SDK to communicate with compatible
+  NVR / IP camera devices via their proprietary protocol. This SDK
+  communicates only with the device you explicitly configure and does
+  not report any information to external services in normal operation.
 </p>
-<ul>
-  <li>
-    <strong>Hikvision HCNetSDK v6.1.11.5</strong> — used for device login,
-    video stream retrieval, and recording queries. The SDK communicates
-    only with the NVR device you configure. It does not report any
-    information to Hikvision's servers in normal operation.
-  </li>
-</ul>
 
 <h3>Your control over your data</h3>
 <ul>
